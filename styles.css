@@ -399,6 +399,25 @@ textarea {
   color: var(--text-muted-on-light);
 }
 
+.desk-list {
+  display: grid;
+  gap: 1.35rem;
+}
+
+.desk-item + .desk-item {
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--line-light);
+}
+
+.contact-panel .desk-label {
+  margin: 0 0 0.55rem;
+  color: var(--text-on-light);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .email-row {
   display: flex;
   flex-wrap: wrap;
@@ -417,6 +436,10 @@ textarea {
   margin: 0.85rem 0 0;
   color: var(--text-muted-on-light);
   font-size: 0.9rem;
+}
+
+.contact-panel .copy-status {
+  margin: 0.7rem 0 0;
 }
 
 .inquiry-form {
@@ -479,18 +502,44 @@ textarea {
 .footer-inner {
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 1rem;
   font-size: 0.92rem;
 }
 
-.footer-inner a {
+.footer-desks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.footer-desks a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
   color: var(--gold);
   text-decoration: none;
 }
 
-.footer-inner a:hover,
-.footer-inner a:focus-visible {
+.footer-desk-label {
+  color: var(--text-muted-on-dark);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.footer-desk-email {
+  word-break: break-all;
+}
+
+.footer-desks a:hover .footer-desk-email,
+.footer-desks a:focus-visible .footer-desk-email {
   text-decoration: underline;
+}
+
+.footer-desks a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
 }
 
 @media (min-width: 720px) {
@@ -514,7 +563,16 @@ textarea {
   .footer-inner {
     flex-direction: row;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  .footer-desks {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 1.25rem 1.75rem;
   }
 }
 

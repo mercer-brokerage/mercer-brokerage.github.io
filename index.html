@@ -165,26 +165,55 @@
             <h2 id="contact-title">Open a confidential inquiry</h2>
             <p>
               Write directly or compose a structured note. Submitting the form opens a
-              pre-filled email draft to the desk.
+              pre-filled email draft to the matching desk.
             </p>
           </div>
 
           <div class="contact-layout">
             <aside class="contact-panel">
-              <h3>Desk email</h3>
-              <p>Use this address for mandate discussions and document exchange.</p>
-              <div class="email-row">
-                <a class="email-value" href="mailto:alexmercer.broker@gmail.com"
-                  >alexmercer.broker@gmail.com</a
-                >
-                <button class="btn btn-ghost" type="button" id="copy-email">Copy Email</button>
+              <h3>Desk emails</h3>
+              <p>Use the desk that matches the mandate for discussions and document exchange.</p>
+              <div class="desk-list">
+                <div class="desk-item">
+                  <p class="desk-label">Domains, AI &amp; Tech Desk</p>
+                  <div class="email-row">
+                    <a class="email-value" href="mailto:alexmercer.broker@gmail.com"
+                      >alexmercer.broker@gmail.com</a
+                    >
+                    <button
+                      class="btn btn-ghost copy-email"
+                      type="button"
+                      data-email="alexmercer.broker@gmail.com"
+                      aria-label="Copy Domains, AI and Tech Desk email"
+                    >
+                      Copy Email
+                    </button>
+                  </div>
+                  <p class="copy-status" role="status" aria-live="polite"></p>
+                </div>
+                <div class="desk-item">
+                  <p class="desk-label">Equipment, Export &amp; Global Trade Desk</p>
+                  <div class="email-row">
+                    <a class="email-value" href="mailto:mercerbrokerage.desk@gmail.com"
+                      >mercerbrokerage.desk@gmail.com</a
+                    >
+                    <button
+                      class="btn btn-ghost copy-email"
+                      type="button"
+                      data-email="mercerbrokerage.desk@gmail.com"
+                      aria-label="Copy Equipment, Export and Global Trade Desk email"
+                    >
+                      Copy Email
+                    </button>
+                  </div>
+                  <p class="copy-status" role="status" aria-live="polite"></p>
+                </div>
               </div>
-              <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
             </aside>
 
             <div class="inquiry-panel">
               <h3>Inquiry composer</h3>
-              <p>Provide the essentials. The desk replies by email.</p>
+              <p>Provide the essentials. The matching desk replies by email.</p>
               <form class="inquiry-form" id="inquiry-form" novalidate>
                 <div class="field">
                   <label for="role">Role</label>
@@ -245,20 +274,28 @@
     <footer class="site-footer">
       <div class="wrap footer-inner">
         <span>© Mercer Brokerage</span>
-        <a href="mailto:alexmercer.broker@gmail.com">alexmercer.broker@gmail.com</a>
+        <div class="footer-desks">
+          <a href="mailto:alexmercer.broker@gmail.com">
+            <span class="footer-desk-label">Domains, AI &amp; Tech Desk</span>
+            <span class="footer-desk-email">alexmercer.broker@gmail.com</span>
+          </a>
+          <a href="mailto:mercerbrokerage.desk@gmail.com">
+            <span class="footer-desk-label">Equipment, Export &amp; Global Trade Desk</span>
+            <span class="footer-desk-email">mercerbrokerage.desk@gmail.com</span>
+          </a>
+        </div>
       </div>
     </footer>
 
     <script>
       (function () {
-        var DESK_EMAIL = "alexmercer.broker@gmail.com";
+        var TECH_DESK_EMAIL = "alexmercer.broker@gmail.com";
+        var TRADE_DESK_EMAIL = "mercerbrokerage.desk@gmail.com";
         var navToggle = document.querySelector(".nav-toggle");
         var siteNav = document.getElementById("site-nav");
-        var copyButton = document.getElementById("copy-email");
-        var copyStatus = document.getElementById("copy-status");
+        var copyButtons = document.querySelectorAll(".copy-email");
         var form = document.getElementById("inquiry-form");
         var formNote = document.getElementById("form-note");
-        var copyTimer = null;
 
         function closeNav() {
           if (!navToggle || !siteNav) return;
@@ -283,13 +320,28 @@
           });
         }
 
-        function setCopiedState() {
-          copyButton.textContent = "Copied";
-          copyStatus.textContent = "Email copied to clipboard.";
-          window.clearTimeout(copyTimer);
-          copyTimer = window.setTimeout(function () {
-            copyButton.textContent = "Copy Email";
-            copyStatus.textContent = "";
+        function deskEmailForCategory(category) {
+          var value = String(category || "").toLowerCase();
+          if (
+            value.indexOf("domain") !== -1 ||
+            value.indexOf("digital asset") !== -1 ||
+            value.indexOf("ai infrastructure") !== -1 ||
+            value.indexOf("ai/tech") !== -1 ||
+            value.indexOf("ai & tech") !== -1 ||
+            value.indexOf("ai and tech") !== -1
+          ) {
+            return TECH_DESK_EMAIL;
+          }
+          return TRADE_DESK_EMAIL;
+        }
+
+        function setCopiedState(button, status) {
+          button.textContent = "Copied";
+          if (status) status.textContent = "Email copied to clipboard.";
+          window.clearTimeout(button._copyTimer);
+          button._copyTimer = window.setTimeout(function () {
+            button.textContent = "Copy Email";
+            if (status) status.textContent = "";
           }, 2200);
         }
 
@@ -318,22 +370,35 @@
           return ok;
         }
 
-        if (copyButton) {
+        Array.prototype.forEach.call(copyButtons, function (copyButton) {
           copyButton.addEventListener("click", function () {
-            var copied = fallbackCopy(DESK_EMAIL);
-            if (copied) setCopiedState();
+            var email = copyButton.getAttribute("data-email") || "";
+            var deskItem = copyButton.closest(".desk-item");
+            var copyStatus = deskItem ? deskItem.querySelector(".copy-status") : null;
+            if (!email) return;
+
+            function onCopied() {
+              setCopiedState(copyButton, copyStatus);
+            }
+
+            function onFailed() {
+              if (copyStatus) {
+                copyStatus.textContent = "Copy failed. Select the address and copy it manually.";
+              }
+            }
 
             if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(DESK_EMAIL).then(setCopiedState).catch(function () {
-                if (!copied) {
-                  copyStatus.textContent = "Copy failed. Select the address and copy it manually.";
-                }
+              navigator.clipboard.writeText(email).then(onCopied).catch(function () {
+                if (fallbackCopy(email)) onCopied();
+                else onFailed();
               });
-            } else if (!copied) {
-              copyStatus.textContent = "Copy failed. Select the address and copy it manually.";
+            } else if (fallbackCopy(email)) {
+              onCopied();
+            } else {
+              onFailed();
             }
           });
-        }
+        });
 
         if (form) {
           form.addEventListener("submit", function (event) {
@@ -350,6 +415,7 @@
               return;
             }
 
+            var deskEmail = deskEmailForCategory(category);
             var subject = "Inquiry: " + category + " — " + role;
             var body = [
               "Role: " + role,
@@ -362,7 +428,7 @@
 
             window.location.href =
               "mailto:" +
-              DESK_EMAIL +
+              deskEmail +
               "?subject=" +
               encodeURIComponent(subject) +
               "&body=" +
