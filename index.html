@@ -54,6 +54,8 @@
           <ul>
             <li><a href="#practice-areas">Practice Areas</a></li>
             <li><a href="#structure">Structure</a></li>
+            <li><a href="#sell-buy">Sell / Buy</a></li>
+            <li><a href="#guides">Guides</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
         </nav>
@@ -154,6 +156,156 @@
                 Spaceship BrokerHub, or direct institutional wire/LC).
               </p>
             </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-inbound" id="sell-buy" aria-labelledby="sell-buy-title">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Sell With Us / Buy With Us</p>
+            <h2 id="sell-buy-title">Owners and buyers, introduced discreetly</h2>
+            <p>
+              Submit an asset you want to sell, or tell us what you want to buy. We review every
+              submission and reply by email with written terms before any outreach begins.
+            </p>
+          </div>
+
+          <div class="inbound-grid">
+            <article class="inbound-card">
+              <h3>Sell with us</h3>
+              <p class="inbound-lead">
+                Have a domain or digital asset worth more than its renewal fee? Mercer Brokerage
+                finds the buyer for you. We research companies that would actually use your asset,
+                contact their decision-makers directly, and negotiate on your behalf.
+              </p>
+              <ul class="check-list">
+                <li><strong>$0 upfront.</strong> No listing fee, no retainer, no appraisal fee.</li>
+                <li><strong>Success-only commission,</strong> agreed in writing before any outreach. You pay only when a sale completes.</li>
+                <li><strong>You stay in control.</strong> You set the asking price, and no offer is accepted without your approval.</li>
+                <li><strong>Non-exclusive by default.</strong> Keep your own listings and other brokers.</li>
+                <li><strong>Protected closing.</strong> Every sale settles through independent third-party escrow (Escrow.com or Spaceship BrokerHub).</li>
+                <li><strong>Confidential.</strong> We don't publish your minimum price or share buyer lists.</li>
+              </ul>
+              <p class="inbound-fit">Good fits: brandable and keyword .com names, short .coms, .ai names, apps and small digital assets, equipment and trade lots.</p>
+              <a class="btn" href="#intake" data-intent="sell">Submit your asset</a>
+            </article>
+
+            <article class="inbound-card">
+              <h3>Buy with us</h3>
+              <p class="inbound-lead">
+                Looking for a specific domain, or an asset that fits your business? Tell us what you
+                need and your budget. We approach owners discreetly, including assets that aren't
+                publicly listed, and bring you a clear price and escrow terms.
+              </p>
+              <ul class="check-list">
+                <li><strong>Success fee only</strong> for buyer-side searches. No retainer.</li>
+                <li><strong>Discreet.</strong> We don't reveal who you are until you choose to.</li>
+                <li><strong>Safe transfer.</strong> Payment and asset move through escrow.</li>
+                <li><strong>Flexible terms.</strong> Where the owner agrees, lease-to-own can be an option.</li>
+              </ul>
+              <a class="btn" href="#intake" data-intent="buy">Post your buy request</a>
+            </article>
+          </div>
+
+          <p class="trust-strip">Independent introducer · Success-only · Written terms before outreach · Escrow closing</p>
+
+          <div class="intake-panel" id="intake">
+            <h3>Submit your asset or post a buy request</h3>
+            <p>
+              Fill in the essentials. Submitting opens a pre-filled email draft to the matching desk
+              in your own email app; nothing is sent until you press send there. Prefer to write
+              directly? Use the desk emails in <a href="#contact">Contact</a>.
+            </p>
+            <form class="inquiry-form intake-form" id="intake-form" novalidate>
+              <div class="field-row">
+                <div class="field">
+                  <label for="intake-intent">I want to</label>
+                  <select id="intake-intent" name="intent" required>
+                    <option value="">Select one</option>
+                    <option value="Sell">Sell an asset</option>
+                    <option value="Buy">Buy an asset</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="intake-category">Asset category</label>
+                  <select id="intake-category" name="category" required>
+                    <option value="">Select a category</option>
+                    <option value="Domains">Domains</option>
+                    <option value="AI &amp; Tech / Digital Assets">AI &amp; Tech / Digital Assets (apps, software)</option>
+                    <option value="Equipment &amp; Industrial Machinery">Equipment &amp; Industrial Machinery</option>
+                    <option value="Export Cars &amp; Vehicles">Export Cars &amp; Vehicles</option>
+                    <option value="Freight &amp; Global Trade">Freight &amp; Global Trade</option>
+                    <option value="Real Estate">Real Estate</option>
+                    <option value="Physical Commodities">Physical Commodities</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="intake-name">Your name</label>
+                  <input id="intake-name" name="name" type="text" autocomplete="name" required />
+                </div>
+                <div class="field">
+                  <label for="intake-email">Your email</label>
+                  <input id="intake-email" name="email" type="email" autocomplete="email" required />
+                </div>
+              </div>
+              <div class="field">
+                <label for="intake-asset">Domain, asset, or what you're looking for</label>
+                <input id="intake-asset" name="asset" type="text" autocomplete="off" placeholder="e.g. the domain name, or the type of name, equipment or goods" required />
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="intake-price">Asking price or budget (USD)</label>
+                  <input id="intake-price" name="price" type="text" autocomplete="off" placeholder="e.g. USD range" />
+                </div>
+                <div class="field">
+                  <label for="intake-lease">Open to lease-to-own?</label>
+                  <select id="intake-lease" name="lease">
+                    <option value="Not sure">Not sure</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field" id="intake-min-wrap">
+                <label for="intake-min">Lowest price you would consider (optional, confidential, never shared)</label>
+                <input id="intake-min" name="minimum" type="text" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="intake-notes">Anything else we should know (optional)</label>
+                <textarea id="intake-notes" name="notes" placeholder="Where it is listed today, other brokers, timeline, expiry date, bundles."></textarea>
+              </div>
+              <label class="consent">
+                <input type="checkbox" id="intake-consent" required />
+                <span>I agree that Mercer Brokerage may contact me by email about this submission.</span>
+              </label>
+              <button class="btn" type="submit">Compose Email to the Desk</button>
+              <p class="form-note" id="intake-note" role="status" aria-live="polite"></p>
+              <p class="desk-hint" id="intake-desk-hint"></p>
+            </form>
+          </div>
+
+          <div class="guides-block" id="guides">
+            <h3>Guides for buyers and sellers</h3>
+            <div class="guide-grid">
+              <a class="guide-card" href="guides/four-letter-com-worth.html">
+                <span class="card-index">Guide 01</span>
+                <strong>What is a 4-letter .com worth?</strong>
+                <span>What moves the price of short .coms, and how to use comparable sales.</span>
+              </a>
+              <a class="guide-card" href="guides/how-domain-escrow-works.html">
+                <span class="card-index">Guide 02</span>
+                <strong>How domain escrow works</strong>
+                <span>The steps of a protected domain sale, and how to avoid escrow scams.</span>
+              </a>
+              <a class="guide-card" href="guides/sell-a-domain.html">
+                <span class="card-index">Guide 03</span>
+                <strong>How to sell a domain without underselling it</strong>
+                <span>Pricing, finding end users, negotiating, and closing safely.</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -399,6 +551,98 @@
             }
           });
         });
+
+
+        var intakeForm = document.getElementById("intake-form");
+        var intakeNote = document.getElementById("intake-note");
+        var intakeHint = document.getElementById("intake-desk-hint");
+        var intakeCategory = document.getElementById("intake-category");
+        var intakeIntent = document.getElementById("intake-intent");
+        var intakeMinWrap = document.getElementById("intake-min-wrap");
+
+        function intakeDesk(category) {
+          var value = String(category || "").toLowerCase();
+          if (value.indexOf("domain") === 0 || value.indexOf("ai & tech") === 0) {
+            return { email: TECH_DESK_EMAIL, label: "Domains, AI & Tech Desk" };
+          }
+          return { email: TRADE_DESK_EMAIL, label: "Equipment, Export & Global Trade Desk" };
+        }
+
+        function refreshIntake() {
+          if (!intakeCategory) return;
+          if (intakeHint) {
+            intakeHint.textContent = intakeCategory.value
+              ? "This submission goes to the " + intakeDesk(intakeCategory.value).label + "."
+              : "";
+          }
+          if (intakeMinWrap && intakeIntent) {
+            intakeMinWrap.hidden = intakeIntent.value === "Buy";
+          }
+        }
+
+        if (intakeCategory) intakeCategory.addEventListener("change", refreshIntake);
+        if (intakeIntent) intakeIntent.addEventListener("change", refreshIntake);
+        refreshIntake();
+
+        document.querySelectorAll("[data-intent]").forEach(function (link) {
+          link.addEventListener("click", function () {
+            if (!intakeIntent) return;
+            intakeIntent.value = link.getAttribute("data-intent") === "buy" ? "Buy" : "Sell";
+            refreshIntake();
+          });
+        });
+
+        if (intakeForm) {
+          intakeForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+            intakeNote.textContent = "";
+            var val = function (id) {
+              var el = document.getElementById(id);
+              return el ? el.value.trim() : "";
+            };
+            var intent = val("intake-intent");
+            var category = val("intake-category");
+            var name = val("intake-name");
+            var email = val("intake-email");
+            var asset = val("intake-asset");
+            var consent = document.getElementById("intake-consent");
+
+            if (!intent || !category || !name || !email || !asset) {
+              intakeNote.textContent = "Please complete: I want to, asset category, your name, your email, and the asset.";
+              return;
+            }
+            if (email.indexOf("@") < 1) {
+              intakeNote.textContent = "Please enter a valid email address.";
+              return;
+            }
+            if (consent && !consent.checked) {
+              intakeNote.textContent = "Please tick the consent box so we may reply to you.";
+              return;
+            }
+
+            var desk = intakeDesk(category);
+            var isSell = intent === "Sell";
+            var subject = (isSell ? "Sell with Mercer: " : "Buy request: ") + asset;
+            var lines = [
+              "Request: " + (isSell ? "Sell an asset" : "Buy an asset"),
+              "Category: " + category,
+              "Name: " + name,
+              "Email: " + email,
+              (isSell ? "Domain / asset: " : "Looking for: ") + asset,
+              (isSell ? "Asking price: " : "Budget: ") + (val("intake-price") || "Not stated"),
+            ];
+            if (isSell && val("intake-min")) lines.push("Lowest price considered (confidential): " + val("intake-min"));
+            lines.push("Open to lease-to-own: " + (val("intake-lease") || "Not sure"));
+            lines.push("", "Notes:", val("intake-notes") || "-");
+            lines.push("", "I agree that Mercer Brokerage may contact me by email about this submission.");
+
+            intakeNote.textContent = "Opening your email app with a draft to the " + desk.label + ". Press send there to submit.";
+            window.location.href =
+              "mailto:" + desk.email +
+              "?subject=" + encodeURIComponent(subject) +
+              "&body=" + encodeURIComponent(lines.join("\n"));
+          });
+        }
 
         if (form) {
           form.addEventListener("submit", function (event) {
